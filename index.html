@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire avant l’audit · Éléonore Lebon</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Newsreader";font-weight:200 800;src:url("polices/Newsreader.ttf")}
+@font-face{font-family:"Newsreader";font-weight:200 800;font-style:italic;src:url("polices/Newsreader-Italic.ttf")}
+@font-face{font-family:"Jost Ronde";font-weight:300;src:url("polices/JostRonde-Light.ttf")}
+@font-face{font-family:"Jost Ronde";font-weight:400;src:url("polices/JostRonde-Book.ttf")}
+@font-face{font-family:"Jost Ronde";font-weight:500;src:url("polices/JostRonde-Medium.ttf")}
+:root{--clair:#f7f7f3;--greige:#e8e6e0;--brun:#17130f;--texte:#322921;--pourpre:#4c0a13;--rouge:#a60023;
+  --cadre:#fbfbf8;--trait:#b9b3a8;--filet:rgba(23,19,15,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--clair)}
+body{font-family:"Jost Ronde",sans-serif;font-weight:300;color:var(--texte);font-size:17px;line-height:1.5;
+  min-height:100vh;display:flex;flex-direction:column}
+.haut{position:sticky;top:0;background:var(--clair);z-index:2;padding:22px 24px 0}
+.haut .ligne{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;
+  font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brun)}
+.barre{max-width:720px;margin:14px auto 0;height:2px;background:var(--filet)}
+.barre i{display:block;height:2px;width:0;background:var(--rouge);transition:width .35s ease}
+main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:48px 24px 40px}
+.ecran{display:none}
+.ecran.actif{display:block;animation:entre .35s ease}
+@keyframes entre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-family:"Newsreader";font-weight:300;font-size:clamp(44px,9vw,72px);line-height:.98;color:var(--brun);
+  margin-bottom:28px;text-wrap:balance}
+h1 em,h2 em{font-style:italic;color:var(--rouge)}
+.chapo p{font-size:18px;margin-bottom:12px;max-width:600px;text-wrap:pretty}
+.emploi{background:var(--greige);border-radius:6px;padding:18px 22px;margin:28px 0 8px;font-size:15px}
+.emploi b{display:block;font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--rouge);margin-bottom:6px}
+.partie-titre{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--filet);margin-bottom:8px}
+.partie-titre .num{font-family:"Newsreader";font-weight:300;font-size:44px;line-height:1;color:var(--rouge)}
+h2{font-family:"Newsreader";font-weight:300;font-size:clamp(32px,6vw,44px);line-height:1.02;color:var(--brun);text-wrap:balance}
+.q{margin-top:34px}
+.q .intitule{display:flex;gap:14px;align-items:baseline}
+.q .n{font-family:"Newsreader";font-weight:300;font-size:24px;line-height:1;color:var(--rouge);min-width:28px}
+.q label.texte,.q .texte{font-weight:400;font-size:18px;color:var(--brun);text-wrap:pretty}
+.q .aide{font-size:14px;margin:4px 0 0 42px;text-wrap:pretty}
+.q .champ{margin:12px 0 0 42px}
+textarea,input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;font-size:16px;color:var(--texte);
+  background:var(--cadre);border:1px solid var(--trait);border-radius:6px;padding:12px 14px;outline:none;
+  transition:border-color .2s}
+textarea{resize:vertical;field-sizing:content;line-height:1.5}
+textarea:focus,input:focus{border-color:var(--brun)}
+.cases{display:flex;flex-wrap:wrap;gap:10px}
+.case{position:relative}
+.case input{position:absolute;opacity:0;pointer-events:none}
+.case span{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid var(--trait);border-radius:999px;
+  background:var(--cadre);font-size:15px;cursor:pointer;user-select:none;transition:all .15s}
+.case span:before{content:"";width:12px;height:12px;border:1px solid var(--trait);border-radius:3px;background:var(--clair);flex:none}
+.case input:checked+span{border-color:var(--rouge);color:var(--brun)}
+.case input:checked+span:before{background:var(--rouge);border-color:var(--rouge);
+  box-shadow:inset 0 0 0 2px var(--cadre)}
+.case input:focus-visible+span{outline:2px solid var(--brun);outline-offset:2px}
+.autre{margin-top:10px}
+.heures{border:1px solid var(--trait);border-radius:6px;overflow:hidden;background:var(--cadre)}
+.heures .l{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 14px;border-top:1px solid var(--filet)}
+.heures .l:first-child{border-top:0}
+.heures .l span{font-size:15px}
+.heures input{width:92px;text-align:right;padding:8px 10px}
+.heures .total{background:var(--greige)}
+.heures .total span,.heures .total output{font-weight:500;color:var(--brun)}
+.heures .total output{width:92px;text-align:right;padding-right:10px}
+.logiciel{border:1px solid var(--trait);border-radius:6px;background:var(--cadre);padding:14px;margin-bottom:10px}
+.logiciel b{display:block;font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brun);margin-bottom:8px}
+.logiciel .trio{display:grid;grid-template-columns:1fr 110px;gap:8px}
+.logiciel .trio input:last-child{grid-column:1 / -1}
+.logiciel input{background:var(--clair);padding:9px 12px;font-size:15px}
+.preparer{background:var(--greige);border-radius:6px;padding:20px 22px;margin-top:34px}
+.preparer h3{font-family:"Newsreader";font-weight:300;font-size:26px;color:var(--brun);margin-bottom:8px}
+.preparer li{font-size:15px;margin:6px 0 0 18px}
+.accord{display:flex;gap:12px;align-items:flex-start;margin-top:18px;font-size:15px;cursor:pointer}
+.accord input{margin-top:4px;width:16px;height:16px;accent-color:var(--rouge);flex:none}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.erreur{color:var(--rouge);font-size:14px;margin-top:14px;min-height:1em}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:22px;border-top:1px solid var(--filet)}
+button{font:inherit;cursor:pointer;border:0;background:none}
+.suivant{background:var(--brun);color:var(--clair);font-weight:400;font-size:15px;letter-spacing:.04em;
+  padding:14px 26px;border-radius:999px;display:inline-flex;align-items:center;gap:12px;transition:background .2s}
+.suivant:hover{background:var(--pourpre)}
+.suivant:disabled{opacity:.5;cursor:wait}
+.suivant svg{width:16px;height:10px}
+.retour{font-size:15px;color:var(--texte);padding:12px 0;text-decoration:underline;text-decoration-color:var(--trait);text-underline-offset:4px}
+.retour[hidden]{display:block;visibility:hidden}
+.fin{text-align:center;padding-top:40px}
+.fin h1{margin-bottom:20px}
+.fin p{max-width:520px;margin:0 auto 12px}
+a{color:var(--brun);text-decoration-color:var(--rouge);text-underline-offset:3px}
+footer{max-width:720px;width:100%;margin:0 auto;padding:18px 24px 26px;border-top:1px solid var(--filet);
+  display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-weight:400;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brun)}
+footer a{text-decoration:none}
+.test{background:var(--pourpre);color:var(--clair);font-size:13px;text-align:center;padding:6px}
+@media (max-width:560px){
+  body{font-size:16px} main{padding-top:34px}
+  .q .aide,.q .champ{margin-left:0}
+  .deux{grid-template-columns:1fr}
+  .partie-titre .num{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div class="test" id="bandeauTest" hidden>Mode test : rien n’est envoyé tant que la clé Web3Forms n’est pas branchée.</div>
+<div class="haut">
+  <div class="ligne"><span>Architecture &amp; IA</span><span id="etape">Questionnaire</span></div>
+  <div class="barre"><i id="avance"></i></div>
+</div>
+<main>
+  <form id="f" novalidate autocomplete="on">
+    <section class="ecran actif" data-ecran="0">
+      <h1>Comment vous travaillez <em>aujourd’hui</em></h1>
+      <div class="chapo">
+        <p>Ce questionnaire prépare notre visio. Avant de parler d’IA, je veux comprendre comment vous travaillez vraiment, jour après jour.</p>
+        <p>Comptez 25 minutes. Écrivez comme vous parlez&#8239;: quelques mots suffisent, et des chiffres approximatifs me vont très bien. Si une question ne vous parle pas, passez-la.</p>
+        <p>Vos réponses restent entre nous et ne servent qu’à préparer l’audit.</p>
+      </div>
+      <div class="emploi"><b>Mode d’emploi</b>
+        10 parties, une par écran. Vos réponses sont gardées sur cet appareil&#8239;: vous pouvez fermer la page et reprendre plus tard. Vos coordonnées vous sont demandées à la fin.</div>
+    </section>
+    <div id="parties"></div>
+    <section class="ecran" data-ecran="coord">
+      <div class="partie-titre"><h2>Pour finir, <em>vous</em></h2></div>
+      <div class="q"><div class="champ" style="margin-left:0">
+        <div class="deux">
+          <input type="text" name="nom" placeholder="Prénom et nom *" autocomplete="name">
+          <input type="text" name="agence" placeholder="Nom de l’agence" autocomplete="organization">
+          <input type="email" name="email" placeholder="Mail *" autocomplete="email">
+          <input type="tel" name="telephone" placeholder="Téléphone" autocomplete="tel">
+          <input type="text" name="ville" placeholder="Ville" autocomplete="address-level2">
+        </div>
+        <label class="accord"><input type="checkbox" name="accord"> <span>J’accepte qu’Éléonore Lebon garde mes réponses pour préparer l’audit. Elles ne sont partagées avec personne. *</span></label>
+        <label class="accord"><input type="checkbox" name="nouvelles"> <span>Je veux bien recevoir de temps en temps des nouvelles de ses outils IA pour les architectes. Désinscription en un clic.</span></label>
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      </div></div>
+      <div class="preparer"><h3>Pour la visio</h3><p style="font-size:15px">Si vous les avez, envoyez-moi aussi par mail&#8239;:</p><ul id="preparer"></ul></div>
+      <p class="erreur" id="erreur"></p>
+    </section>
+    <section class="ecran fin" data-ecran="merci">
+      <h1>Merci, <em>c’est envoyé</em></h1>
+      <p>Je lis vos réponses avant notre visio. Vous n’avez rien d’autre à faire.</p>
+      <p id="merciPieces"></p>
+    </section>
+    <div class="nav" id="nav">
+      <button type="button" class="retour" id="retour" hidden>Retour</button>
+      <button type="button" class="suivant" id="suivant">Commencer <svg viewBox="0 0 16 10"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    </div>
+  </form>
+</main>
+<footer><a href="https://www.instagram.com/eleonore_lbn/" target="_blank" rel="noopener">@eleonore_lbn</a><a href="mailto:contact@eleonorelebon.com">contact@eleonorelebon.com</a></footer>
+<script>
+const D = {"parties": [{"num": "01", "titre": "Votre activité", "items": [{"n": 1, "type": "t", "texte": "Vous travaillez seul, en association, avec des salariés ou des freelances réguliers ?", "aide": "Combien de personnes, et qui fait quoi.", "lignes": 3}, {"n": 2, "type": "c", "texte": "Vos projets, le plus souvent", "aide": "Cochez tout ce qui vous concerne.", "options": ["Maison individuelle neuve", "Rénovation, extension", "Logement collectif", "Bureaux, commerces", "Architecture d’intérieur", "Autre :"]}, {"n": 3, "type": "c", "texte": "Vos missions, le plus souvent", "aide": "", "options": ["Mission complète", "Jusqu’au permis de construire", "Conception seule", "Suivi de chantier seul", "Autre :"]}, {"n": 4, "type": "t", "texte": "Combien de projets menez-vous en même temps ? Et combien par an ?", "aide": "", "lignes": 2}, {"n": 5, "type": "t", "texte": "Vos clients : particuliers, promoteurs, entreprises, collectivités ?", "aide": "Dans quelle proportion, à peu près.", "lignes": 2}, {"n": 6, "type": "t", "texte": "Votre taux horaire ou votre prix de journée, si vous l’avez en tête.", "aide": "Facultatif. Il sert à chiffrer en euros le temps que vous pourriez récupérer.", "lignes": 1}]}, {"num": "02", "titre": "Votre semaine type", "items": [{"n": 7, "type": "t", "texte": "Racontez une journée normale, du premier mail du matin au dernier du soir.", "aide": "", "lignes": 7}, {"n": 8, "type": "h", "texte": "Sur une semaine normale, combien d’heures pour chaque poste ?", "aide": "Une estimation suffit. Le soir et le week-end comptent aussi.", "options": ["Conception et dessin", "Chantier et déplacements", "Rendez-vous clients", "Pièces écrites (notices, CCTP, comptes rendus)", "Mails et téléphone", "Devis, factures, administratif", "Communication et réseaux sociaux", "Recherche de nouveaux clients", "Autre", "Total par semaine"]}]}, {"num": "03", "titre": "Ce qui vous prend du temps", "items": [{"n": 9, "type": "t", "texte": "Les 3 tâches qui vous prennent le plus de temps pour ce qu’elles rapportent.", "aide": "", "lignes": 4}, {"n": 10, "type": "t", "texte": "La tâche que vous repoussez toujours au lendemain.", "aide": "", "lignes": 2}, {"n": 11, "type": "t", "texte": "Ce que vous faites encore à la main et qui vous semble répétitif.", "aide": "Recopier des informations d’un document à l’autre, renommer des fichiers, relancer, mettre en page…", "lignes": 3}, {"n": 12, "type": "t", "texte": "Ce que vous confiez déjà à quelqu’un d’autre.", "aide": "Stagiaire, freelance, infographiste, secrétariat, comptable. Et ce que ça vous coûte, à peu près.", "lignes": 3}]}, {"num": "04", "titre": "Vos documents", "items": [{"n": 13, "type": "c", "texte": "Où sont vos fichiers ?", "aide": "", "options": ["Sur mon ordinateur", "Disque dur externe ou NAS", "Google Drive", "Dropbox", "OneDrive", "Serveur de l’agence", "Autre :"]}, {"n": 14, "type": "t", "texte": "Comment est rangé un dossier de projet ?", "aide": "Décrivez les sous-dossiers, ou collez ici une capture d’écran.", "lignes": 4}, {"n": 15, "type": "t", "texte": "Vos modèles de documents : devis, notice, CCTP, compte rendu, cartouche…", "aide": "Lesquels avez-vous, et dans quel logiciel ?", "lignes": 3}, {"n": 16, "type": "t", "texte": "Retrouver un document d’un ancien projet, ça vous prend combien de temps ?", "aide": "Un exemple récent, si vous en avez un.", "lignes": 2}]}, {"num": "05", "titre": "Vos logiciels", "items": [{"n": 17, "type": "l", "texte": "Les logiciels que vous utilisez", "aide": "Remplissez seulement les lignes qui vous concernent. Le prix : par mois ou par an, comme vous le connaissez.", "options": ["Plans et dessin", "Maquette 3D", "Images et rendus", "Pièces écrites", "Devis, factures, comptabilité", "Mails et agenda", "Suivi de projet ou de chantier", "Communication (site, réseaux, Canva)", "Autre"]}, {"n": 18, "type": "t", "texte": "Pourquoi ces logiciels-là ?", "aide": "Habitude, formation, prix, demande des clients, ou un vrai avantage. Et y en a-t-il un que vous aimeriez quitter ?", "lignes": 3}]}, {"num": "06", "titre": "Vos clients et vos pièces écrites", "items": [{"n": 19, "type": "t", "texte": "Les documents que vous écrivez le plus souvent, et le temps que chacun vous prend.", "aide": "Exemple : notice de permis, 3 h.", "lignes": 3}, {"n": 20, "type": "t", "texte": "Entre la première demande d’un client et l’envoi de votre devis, que se passe-t-il ?", "aide": "Les étapes, et combien de jours ça prend.", "lignes": 3}, {"n": 21, "type": "t", "texte": "Comment suivez-vous vos chantiers ?", "aide": "Comptes rendus, photos, relances des entreprises, planning.", "lignes": 3}]}, {"num": "07", "titre": "Trouver des clients", "items": [{"n": 22, "type": "c", "texte": "D’où viennent vos clients aujourd’hui ?", "aide": "", "options": ["Bouche-à-oreille", "Site internet", "Instagram", "LinkedIn", "Plateformes (Houzz…)", "Partenaires (constructeurs, agents immobiliers)", "Concours, appels d’offres", "Autre :"]}, {"n": 23, "type": "t", "texte": "Ce que vous aimeriez faire pour votre communication, et que vous ne faites pas.", "aide": "", "lignes": 3}, {"n": 24, "type": "t", "texte": "Avez-vous déjà refusé ou perdu un projet faute de temps pour répondre ?", "aide": "", "lignes": 2}]}, {"num": "08", "titre": "Vous et l’IA", "items": [{"n": 25, "type": "c", "texte": "Les outils d’IA que vous utilisez déjà", "aide": "Précisez à côté s’ils sont gratuits ou payants.", "options": ["Aucun pour l’instant", "ChatGPT", "Claude", "Gemini", "Copilot", "Midjourney", "Outils de rendu IA", "Autre :"]}, {"n": 26, "type": "t", "texte": "Ce que vous en faites : ce qui a marché, ce qui vous a déçu.", "aide": "", "lignes": 3}, {"n": 27, "type": "t", "texte": "Ce qui vous inquiète avec l’IA.", "aide": "Vos données, la qualité des résultats, le temps d’apprentissage, le coût…", "lignes": 3}]}, {"num": "09", "titre": "Vos données", "items": [{"n": 28, "type": "t", "texte": "Avez-vous des projets ou des documents qui ne doivent jamais sortir de chez vous ?", "aide": "Et vos fichiers dans le cloud : ça vous va, ou vous préférez tout garder sur votre ordinateur ?", "lignes": 3}]}, {"num": "10", "titre": "Ce que vous attendez", "items": [{"n": 29, "type": "t", "texte": "Avec 5 heures de plus par semaine, vous feriez quoi ?", "aide": "", "lignes": 3}, {"n": 30, "type": "t", "texte": "Dans 6 mois, à quoi verriez-vous que ça a marché ?", "aide": "", "lignes": 3}, {"n": 31, "type": "c", "texte": "Votre aisance avec l’informatique, de 1 à 5", "aide": "1 : je me débrouille. 5 : j’installe un logiciel sans aide.", "options": ["1", "2", "3", "4", "5"]}, {"n": 32, "type": "t", "texte": "Combien de temps pouvez-vous donner pour apprendre à vous servir de nouveaux outils ?", "aide": "Par semaine, sur le premier mois.", "lignes": 2}, {"n": 33, "type": "t", "texte": "Une question, une idée, une envie qu’on n’a pas abordée ?", "aide": "", "lignes": 3}]}], "preparer": ["Un document que vous écrivez souvent : devis, notice ou compte rendu. Retirez les noms de clients si vous préférez.", "Une capture d’écran de votre dossier de projets.", "Une semaine de votre agenda, en capture, si vous en tenez un."], "mail": "contact@eleonorelebon.com"};
+const CLE = "";
+const TEST = !CLE;
+const MEMOIRE = "questionnaire-audit-v1";
+const f = document.getElementById("f");
+let etat = {};
+try { etat = JSON.parse(localStorage.getItem(MEMOIRE) || "{}"); } catch (e) {}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+// ---------- construction des écrans ----------
+const zone = document.getElementById("parties");
+D.parties.forEach((p, i) => {
+  const s = document.createElement("section");
+  s.className = "ecran"; s.dataset.ecran = i + 1;
+  let h = `<div class="partie-titre"><span class="num">${p.num}</span><h2>${esc(p.titre)}</h2></div>`;
+  p.items.forEach(q => {
+    const id = "q" + q.n;
+    h += `<div class="q"><div class="intitule"><span class="n">${q.n}</span><label class="texte" for="${id}">${esc(q.texte)}</label></div>`;
+    if (q.aide) h += `<p class="aide">${esc(q.aide)}</p>`;
+    h += `<div class="champ">`;
+    if (q.type === "t") {
+      h += `<textarea id="${id}" name="${id}" rows="${Math.max(2, q.lignes)}" style="min-height:calc(${Math.max(2, q.lignes)} * 1.5em + 26px)"></textarea>`;
+    } else if (q.type === "c") {
+      h += `<div class="cases">` + q.options.map((o, k) =>
+        `<label class="case"><input type="checkbox" name="${id}" value="${esc(o.replace(/\s*:\s*$/, ""))}" ${k===0?`id="${id}"`:""}><span>${esc(o.replace(/\s*:\s*$/, ""))}</span></label>`).join("") + `</div>`;
+      if (q.options.some(o => /:\s*$/.test(o))) h += `<input class="autre" type="text" name="${id}_autre" placeholder="Autre, précisez">`;
+    } else if (q.type === "h") {
+      h += `<div class="heures">` + q.options.map((o, k) => o.startsWith("Total")
+        ? `<div class="l total"><span>${esc(o)}</span><output id="total">0 h</output></div>`
+        : `<div class="l"><span>${esc(o)}</span><input type="text" inputmode="decimal" maxlength="5" name="${id}_${k}" ${k===0?`id="${id}"`:""} placeholder="h"></div>`).join("") + `</div>`;
+    } else if (q.type === "l") {
+      h += q.options.map((o, k) => `<div class="logiciel"><b>${esc(o)}</b><div class="trio">
+        <input type="text" name="${id}_${k}_logiciel" placeholder="Logiciel" ${k===0?`id="${id}"`:""}>
+        <input type="text" name="${id}_${k}_prix" placeholder="Prix">
+        <input type="text" name="${id}_${k}_agace" placeholder="Ce qui vous agace"></div></div>`).join("");
+    }
+    h += `</div></div>`;
+  });
+  s.innerHTML = h;
+  zone.appendChild(s);
+});
+document.getElementById("preparer").innerHTML = D.preparer.map(x => `<li>${esc(x)}</li>`).join("");
+document.getElementById("merciPieces").innerHTML =
+  `Si vous avez une capture de votre dossier de projets ou un document type, envoyez-les à <a href="mailto:${D.mail}">${D.mail}</a>.`;
+if (TEST) document.getElementById("bandeauTest").hidden = false;
+
+// ---------- mémoire locale ----------
+function lire() {
+  const o = {};
+  f.querySelectorAll("input,textarea").forEach(el => {
+    if (!el.name || el.name === "botcheck") return;
+    if (el.type === "checkbox") {
+      if (el.name === "accord" || el.name === "nouvelles") { o[el.name] = el.checked; return; }
+      o[el.name] = o[el.name] || [];
+      if (el.checked) o[el.name].push(el.value);
+    } else o[el.name] = el.value;
+  });
+  return o;
+}
+function remplir() {
+  f.querySelectorAll("input,textarea").forEach(el => {
+    const v = etat[el.name];
+    if (v === undefined) return;
+    if (el.type === "checkbox") el.checked = Array.isArray(v) ? v.includes(el.value) : !!v;
+    else el.value = v;
+  });
+}
+function total() {
+  let t = 0;
+  f.querySelectorAll('.heures input').forEach(el => t += parseFloat(el.value.replace(",", ".")) || 0);
+  const o = document.getElementById("total"); if (o) o.textContent = String(Math.round(t * 10) / 10).replace(".", ",") + " h";
+}
+remplir(); total();
+f.addEventListener("input", () => { etat = lire(); total(); try { localStorage.setItem(MEMOIRE, JSON.stringify(etat)); } catch (e) {} });
+
+// ---------- navigation ----------
+const ecrans = [...f.querySelectorAll(".ecran")];
+const N = D.parties.length;
+let ici = 0;
+const reprise = () => Math.min(etat._ecran || 0, N + 1);
+const suivant = document.getElementById("suivant"), retour = document.getElementById("retour");
+const fleche = suivant.querySelector("svg").outerHTML;
+function montrer(k) {
+  k = Math.max(0, Math.min(k, N + 2));
+  ecrans.forEach((e, j) => e.classList.toggle("actif", j === k));
+  ici = k;
+  const coord = k === N + 1, merci = k === N + 2;
+  document.getElementById("etape").textContent = k === 0 ? "Questionnaire" : coord ? "Dernière étape" : merci ? "Merci" : `Partie ${k} sur ${N}`;
+  document.getElementById("avance").style.width = (merci ? 100 : (k / (N + 1)) * 100) + "%";
+  retour.hidden = k === 0;
+  suivant.innerHTML = (k === 0 ? (reprise() ? "Reprendre" : "Commencer") : coord ? "Envoyer mes réponses" : "Suivant") + " " + fleche;
+  document.getElementById("nav").style.display = merci ? "none" : "";
+  if (k > 0 && !merci) { etat._ecran = k; try { localStorage.setItem(MEMOIRE, JSON.stringify(etat)); } catch (e) {} }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+retour.onclick = () => montrer(Math.max(0, ici - 1));
+suivant.onclick = () => ici === N + 1 ? envoyer() : (ici === 0 && reprise() ? montrer(reprise()) : montrer(ici + 1));
+montrer(0);
+
+// ---------- envoi ----------
+function texteReponses(r) {
+  const champs = {};
+  D.parties.forEach(p => p.items.forEach(q => {
+    const id = "q" + q.n, cle = `${String(q.n).padStart(2, "0")} · ${q.texte}`;
+    let v = "";
+    if (q.type === "t") v = (r[id] || "").trim();
+    else if (q.type === "c") v = [...(r[id] || []), r[id + "_autre"] ? "Autre : " + r[id + "_autre"] : ""].filter(Boolean).filter(x => x !== "Autre").join(", ");
+    else if (q.type === "h") v = q.options.map((o, k) => o.startsWith("Total") ? `Total : ${document.getElementById("total").textContent}`
+      : (r[`${id}_${k}`] ? `${o} : ${r[`${id}_${k}`]} h` : "")).filter(Boolean).join("\n");
+    else if (q.type === "l") v = q.options.map((o, k) => {
+      const a = [r[`${id}_${k}_logiciel`], r[`${id}_${k}_prix`], r[`${id}_${k}_agace`]];
+      return a.some(Boolean) ? `${o} : ${a[0] || "?"}${a[1] ? " (" + a[1] + ")" : ""}${a[2] ? ", agace : " + a[2] : ""}` : "";
+    }).filter(Boolean).join("\n");
+    champs[cle] = v || "(pas de réponse)";
+  }));
+  return champs;
+}
+async function envoyer() {
+  const r = lire(), err = document.getElementById("erreur");
+  err.textContent = "";
+  if (!r.nom.trim()) return err.textContent = "Il manque votre nom.";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email.trim())) return err.textContent = "Il manque votre mail, ou il est incomplet.";
+  if (!r.accord) return err.textContent = "Cochez la case d’accord pour que je puisse garder vos réponses.";
+  const corps = {
+    access_key: CLE,
+    subject: `Questionnaire avant l’audit : ${r.nom.trim()}${r.agence ? " (" + r.agence.trim() + ")" : ""}`,
+    from_name: "Questionnaire avant l’audit",
+    botcheck: f.botcheck.checked,
+    "Nom": r.nom.trim(), "Agence": r.agence, "Ville": r.ville, email: r.email.trim(), "Téléphone": r.telephone,
+    "Accord pour garder les réponses": "oui",
+    "Accepte de recevoir des nouvelles": r.nouvelles ? "oui" : "non",
+    ...texteReponses(r),
+    "Données (pour Claude)": JSON.stringify({ version: 1, envoye: new Date().toISOString(), reponses: r })
+  };
+  if (TEST) { console.log("MODE TEST, mail qui serait envoyé :", corps); window.dernierEnvoi = corps; return fini(); }
+  suivant.disabled = true; suivant.firstChild.textContent = "Envoi… ";
+  try {
+    const rep = await fetch("https://api.web3forms.com/submit", { method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(corps) });
+    const j = await rep.json();
+    if (!j.success) throw new Error(j.message || "refus");
+    fini();
+  } catch (e) {
+    err.innerHTML = `L’envoi n’a pas marché. Vos réponses sont gardées sur cet appareil&#8239;: réessayez dans un instant, ou écrivez-moi à <a href="mailto:${D.mail}">${D.mail}</a>.`;
+  } finally { suivant.disabled = false; suivant.firstChild.textContent = "Envoyer mes réponses "; }
+}
+function fini() { try { localStorage.removeItem(MEMOIRE); } catch (e) {} montrer(N + 2); }
+</script>
+</body>
+</html>
